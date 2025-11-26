@@ -1,0 +1,293 @@
+/* Taxonomy Terms Editor - Admin Styles */
+
+.tte-admin-wrap {
+  max-width: 1200px;
+}
+
+.tte-admin-wrap h1 {
+  margin-bottom: 30px;
+  font-size: 28px;
+  font-weight: 600;
+  color: #1d2327;
+}
+
+.tte-admin-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+@media (max-width: 1024px) {
+  .tte-admin-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tte-generator-panel,
+.tte-result-panel {
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.tte-generator-panel h2,
+.tte-result-panel h2 {
+  margin: 0 0 20px 0;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e2e4e7;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1d2327;
+}
+
+.tte-form-table {
+  margin-top: 0;
+}
+
+.tte-form-table th {
+  padding: 15px 10px 15px 0;
+  font-weight: 500;
+}
+
+.tte-form-table td {
+  padding: 15px 10px;
+}
+
+.tte-form-table select,
+.tte-form-table input[type="number"] {
+  border-radius: 4px;
+}
+
+.tte-form-table .description {
+  margin-top: 8px;
+  color: #646970;
+  font-size: 13px;
+}
+
+/* Toggle Switch */
+.tte-toggle {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+}
+
+.tte-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.tte-toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #c3c4c7;
+  transition: 0.3s;
+  border-radius: 26px;
+}
+
+.tte-toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.tte-toggle input:checked + .tte-toggle-slider {
+  background-color: #2271b1;
+}
+
+.tte-toggle input:checked + .tte-toggle-slider:before {
+  transform: translateX(24px);
+}
+
+/* Submit Button */
+.tte-generator-panel .submit {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e4e7;
+}
+
+.tte-generator-panel .button-primary {
+  height: 40px;
+  padding: 0 24px;
+  font-size: 14px;
+  border-radius: 4px;
+}
+
+/* Shortcode Output */
+.tte-shortcode-output {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f6f7f7;
+  border: 1px solid #c3c4c7;
+  border-radius: 6px;
+  padding: 15px;
+  margin-bottom: 10px;
+}
+
+.tte-shortcode-output code {
+  flex: 1;
+  background: transparent;
+  padding: 0;
+  font-size: 13px;
+  word-break: break-all;
+  color: #1d2327;
+}
+
+#tte-copy-shortcode {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 4px;
+}
+
+#tte-copy-shortcode .dashicons {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.tte-copy-feedback {
+  display: none;
+  color: #00a32a;
+  font-size: 13px;
+  margin: 0 0 15px 0;
+}
+
+.tte-copy-feedback.show {
+  display: block;
+}
+
+/* Instructions */
+.tte-instructions {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e4e7;
+}
+
+.tte-instructions h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  color: #1d2327;
+}
+
+.tte-instructions ol {
+  margin: 0 0 20px 20px;
+  padding: 0;
+}
+
+.tte-instructions ol li {
+  margin-bottom: 8px;
+  color: #50575e;
+  font-size: 13px;
+}
+
+.tte-instructions p {
+  margin: 0;
+  padding: 12px 15px;
+  background: #fcf9e8;
+  border-left: 4px solid #dba617;
+  border-radius: 0 4px 4px 0;
+  color: #50575e;
+  font-size: 13px;
+}
+
+/* Documentation Section */
+.tte-docs-section {
+  margin-top: 30px;
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.tte-docs-section h2 {
+  margin: 0 0 20px 0;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e2e4e7;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1d2327;
+}
+
+.tte-docs-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.tte-docs-table th {
+  background: #f6f7f7;
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 15px;
+}
+
+.tte-docs-table td {
+  padding: 12px 15px;
+  vertical-align: top;
+  border-bottom: 1px solid #e2e4e7;
+}
+
+.tte-docs-table tr:last-child td {
+  border-bottom: none;
+}
+
+.tte-docs-table code {
+  background: #f0f0f1;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 12px;
+  color: #1d2327;
+}
+
+.tte-example-box {
+  margin-top: 25px;
+  padding: 20px;
+  background: #f0f6fc;
+  border: 1px solid #c3c4c7;
+  border-left: 4px solid #2271b1;
+  border-radius: 0 6px 6px 0;
+}
+
+.tte-example-box h3 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1d2327;
+}
+
+.tte-example-box > code {
+  display: block;
+  background: #fff;
+  padding: 12px 15px;
+  border-radius: 4px;
+  font-size: 13px;
+  word-break: break-all;
+  border: 1px solid #c3c4c7;
+}
+
+.tte-example-box .description {
+  margin: 12px 0 0 0;
+  color: #50575e;
+  font-size: 13px;
+}

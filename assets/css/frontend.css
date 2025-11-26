@@ -1,0 +1,300 @@
+/* Taxonomy Terms Editor - Frontend Styles */
+
+.tte-terms-editor {
+  --tte-primary-color: #2271b1;
+  --tte-danger-color: #d63638;
+  --tte-success-color: #00a32a;
+  --tte-border-color: #dcdcde;
+  --tte-bg-color: #f6f7f7;
+  --tte-text-color: #1d2327;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+.tte-no-permission,
+.tte-no-terms {
+  padding: 20px;
+  background: var(--tte-bg-color);
+  border-left: 4px solid var(--tte-danger-color);
+  color: var(--tte-text-color);
+  font-size: 14px;
+}
+
+/* Scroll container */
+.tte-terms-editor.tte-has-scroll {
+  border: 1px solid var(--tte-border-color);
+  border-radius: 8px;
+  padding: 8px;
+  background: var(--tte-bg-color);
+}
+
+.tte-terms-editor.tte-has-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.tte-terms-editor.tte-has-scroll::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.tte-terms-editor.tte-has-scroll::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.tte-terms-editor.tte-has-scroll::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+.tte-terms-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tte-term-item {
+  position: relative;
+  margin-bottom: 2px;
+  background: #fff;
+  border: 1px solid var(--tte-border-color);
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.tte-term-item:hover {
+  border-color: var(--tte-primary-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tte-term-item.tte-editing {
+  border-color: var(--tte-primary-color);
+  box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.2);
+}
+
+.tte-term-item.tte-saving {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.tte-term-item.tte-deleting {
+  background: #fff5f5;
+  border-color: var(--tte-danger-color);
+}
+
+.tte-term-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  gap: 15px;
+}
+
+.tte-term-name {
+  flex: 1;
+  font-size: var(--tte-font-size);
+  color: var(--tte-text-color);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* Action Buttons */
+.tte-term-actions {
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease;
+}
+
+.tte-term-item:hover .tte-term-actions {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tte-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--tte-border-color);
+  border-radius: 6px;
+  background: #fff;
+  color: #50575e;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tte-btn:hover {
+  background: var(--tte-bg-color);
+}
+
+.tte-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.3);
+}
+
+.tte-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tte-btn-edit:hover {
+  color: var(--tte-primary-color);
+  border-color: var(--tte-primary-color);
+}
+
+.tte-btn-delete:hover {
+  color: var(--tte-danger-color);
+  border-color: var(--tte-danger-color);
+  background: #fff5f5;
+}
+
+.tte-btn-save {
+  background: var(--tte-success-color);
+  border-color: var(--tte-success-color);
+  color: #fff;
+}
+
+.tte-btn-save:hover {
+  background: #008a20;
+  border-color: #008a20;
+}
+
+.tte-btn-cancel {
+  background: var(--tte-bg-color);
+}
+
+.tte-btn-cancel:hover {
+  background: #e2e4e7;
+}
+
+/* Edit Form */
+.tte-term-edit-form {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tte-term-input {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: var(--tte-font-size);
+  border: 1px solid var(--tte-border-color);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--tte-text-color);
+  transition: border-color 0.2s ease;
+}
+
+.tte-term-input:focus {
+  outline: none;
+  border-color: var(--tte-primary-color);
+  box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.2);
+}
+
+.tte-edit-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* Animations */
+@keyframes tte-fadeOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+}
+
+.tte-term-item.tte-removing {
+  animation: tte-fadeOut 0.3s ease forwards;
+}
+
+/* Status indicators */
+.tte-term-item::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.tte-term-item.tte-saved::after {
+  background: var(--tte-success-color);
+  opacity: 1;
+  animation: tte-pulse 0.5s ease;
+}
+
+@keyframes tte-pulse {
+  0%,
+  100% {
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    transform: translateY(-50%) scale(1.2);
+  }
+}
+
+/* Loading spinner */
+.tte-btn.tte-loading {
+  position: relative;
+  color: transparent;
+}
+
+.tte-btn.tte-loading::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: tte-spin 0.6s linear infinite;
+}
+
+@keyframes tte-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .tte-term-content {
+    padding: 12px 14px;
+  }
+
+  .tte-term-actions {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .tte-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .tte-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .tte-term-edit-form {
+    flex-wrap: wrap;
+  }
+
+  .tte-term-input {
+    width: 100%;
+  }
+}
